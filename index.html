@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>WE STAY COLIV | Premium PG in Kundhanahalli, Bengaluru</title>
+  <meta name="description" content="Coliving & PG in Kundhanahalli Village, Bengaluru. 83 Rooms, 4 rooms available. WiFi, power backup, parking, fridge, study tables. From ₹9,000/month.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --deep-indigo: #0A0D2E;
+      --electric-coral: #FF5A5F;
+      --neon-mint: #00F0C0;
+      --neutral-dark: #1A1D2F;
+      --neutral-light: #F7F9FC;
+      --gradient-coral: linear-gradient(135deg, #FF5A5F, #FF2D6A);
+      --gradient-deep: linear-gradient(120deg, #0A0D2E, #1E2A5E);
+      --shadow-lift: 0 20px 35px -12px rgba(0,0,0,0.3);
+      --transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--deep-indigo);
+      color: var(--neutral-light);
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(10, 13, 46, 0.9);
+      backdrop-filter: blur(16px);
+      z-index: 1000;
+      padding: 1rem 2rem;
+      border-bottom: 1px solid rgba(255,90,95,0.2);
+    }
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .logo {
+      font-size: 1.8rem;
+      background: var(--gradient-coral);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+    }
+    .nav-links a {
+      color: var(--neutral-light);
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.2s;
+      position: relative;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--electric-coral);
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background: var(--electric-coral);
+      transition: 0.25s;
+    }
+    .nav-links a:hover::after, .nav-links a.active::after {
+      width: 100%;
+    }
+    .menu-btn {
+      display: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+    }
+    @media (max-width: 768px) {
+      .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 75%;
+        height: 100vh;
+        background: var(--neutral-dark);
+        flex-direction: column;
+        justify-content: center;
+        gap: 2rem;
+        transition: 0.3s ease-in-out;
+        z-index: 1001;
+        padding: 2rem;
+      }
+      .nav-links.active {
+        right: 0;
+      }
+      .menu-btn {
+        display: block;
+      }
+      .close-menu {
+        position: absolute;
+        top: 2rem;
+        right: 2rem;
+        font-size: 2rem;
+        cursor: pointer;
+        color: var(--neutral-light);
+      }
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      background: var(--gradient-deep);
+      padding-top: 80px;
+      overflow: hidden;
+    }
+    .hero-bg-shape {
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(255,90,95,0.2), transparent);
+      border-radius: 50%;
+      top: -200px;
+      right: -100px;
+      animation: float 18s infinite ease-in-out;
+    }
+    @keyframes float {
+      0% { transform: translate(0,0) scale(1); }
+      50% { transform: translate(-40px, 60px) scale(1.1); }
+      100% { transform: translate(0,0) scale(1); }
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 700px;
+    }
+    .hero-headline {
+      font-size: clamp(2.8rem, 8vw, 5rem);
+      line-height: 1.1;
+    }
+    .hero-headline span {
+      background: var(--gradient-coral);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero-sub {
+      font-size: 1.2rem;
+      margin: 1.5rem 0;
+      opacity: 0.9;
+    }
+    .hero-bullets {
+      list-style: none;
+      margin: 2rem 0;
+    }
+    .hero-bullets li {
+      margin: 0.75rem 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .hero-bullets li i {
+      color: var(--neon-mint);
+    }
+    .btn-primary, .btn-outline {
+      padding: 12px 28px;
+      border-radius: 40px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      border: none;
+      font-family: 'Inter', sans-serif;
+    }
+    .btn-primary {
+      background: var(--gradient-coral);
+      color: white;
+    }
+    .btn-primary:hover {
+      transform: scale(1.02);
+      box-shadow: 0 8px 18px rgba(255,90,95,0.4);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--electric-coral);
+      color: var(--neutral-light);
+    }
+    .btn-outline:hover {
+      background: var(--electric-coral);
+      color: var(--deep-indigo);
+    }
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    /* Counters */
+    .counters {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      background: var(--neutral-dark);
+      padding: 3rem 2rem;
+      gap: 2rem;
+      text-align: center;
+    }
+    .counter-number {
+      font-size: 3rem;
+      font-weight: 800;
+      font-family: 'Syne', monospace;
+      color: var(--neon-mint);
+    }
+
+    /* Sections */
+    .section {
+      padding: 80px 0;
+    }
+    .section-title {
+      font-size: 2.5rem;
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    /* Rooms grid (no images) */
+    .rooms-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+    .room-card {
+      background: var(--neutral-dark);
+      border-radius: 28px;
+      padding: 2rem;
+      text-align: center;
+      transition: var(--transition);
+      border: 1px solid rgba(255,90,95,0.2);
+    }
+    .room-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lift);
+      border-color: var(--electric-coral);
+    }
+    .room-icon i {
+      font-size: 3rem;
+      color: var(--electric-coral);
+      margin-bottom: 1rem;
+    }
+    .price {
+      display: block;
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--neon-mint);
+      margin: 1rem 0;
+    }
+    .small {
+      padding: 8px 20px;
+      font-size: 0.9rem;
+    }
+
+    /* Amenities */
+    .amenities-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+    }
+    .amenity {
+      background: rgba(0,240,192,0.08);
+      padding: 1rem;
+      border-radius: 60px;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      justify-content: center;
+      font-weight: 500;
+      transition: 0.2s;
+    }
+    .amenity i {
+      font-size: 1.5rem;
+      color: var(--electric-coral);
+    }
+    .amenity:hover {
+      background: rgba(255,90,95,0.2);
+      transform: scale(1.02);
+    }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+    }
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 14px;
+      background: var(--neutral-dark);
+      border: 1px solid #2c2f4a;
+      border-radius: 20px;
+      color: white;
+      font-family: 'Inter', sans-serif;
+    }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--electric-coral);
+    }
+    .contact-info p {
+      margin: 1rem 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .contact-info a {
+      color: var(--neutral-light);
+      text-decoration: none;
+    }
+    .contact-info a:hover {
+      color: var(--electric-coral);
+    }
+    .map-container {
+      margin-top: 1.5rem;
+    }
+    footer {
+      background: #070a1f;
+      text-align: center;
+      padding: 2rem;
+      border-top: 1px solid rgba(255,90,95,0.2);
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal, .hero-bg-shape, .room-card, .btn-primary {
+        animation: none;
+        transition: none;
+        transform: none;
+        opacity: 1;
+      }
+    }
+    @media (max-width: 768px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .section-title {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="logo">WE STAY COLIV</div>
+      <div class="menu-btn" id="menuBtn"><i class="fas fa-bars"></i></div>
+      <div class="nav-links" id="navLinks">
+        <div class="close-menu" id="closeMenu"><i class="fas fa-times"></i></div>
+        <a href="#home" class="active">Home</a>
+        <a href="#rooms">Rooms & Pricing</a>
+        <a href="#amenities">Amenities</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <div class="hero-bg-shape"></div>
+      <div class="container hero-content">
+        <h1 class="hero-headline">Live <span>better</span><br>in <span>Kundhanahalli</span></h1>
+        <p class="hero-sub">Premium PG & coliving space with 83 rooms – only 4 rooms left !</p> 
+        <p class="hero-sub">Newly opened, all amenities included.</p>
+        <ul class="hero-bullets">
+          <li><i class="fas fa-wifi"></i> 24/7 High-speed WiFi & power backup</li>
+          <li><i class="fas fa-utensils"></i> Spacious rooms + fridge in every room</li>
+          <li><i class="fas fa-car"></i> Free parking & laundry service</li>
+        </ul>
+        <div class="btn-group">
+          <button class="btn-primary" id="exploreBtn">View Rooms <i class="fas fa-arrow-right"></i></button>
+          <button class="btn-outline" id="contactBtn">Call Now: 6302687396</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Counters -->
+    <div class="counters">
+      <div class="counter-item"><div class="counter-number" data-target="83">0</div><p>Total Rooms</p></div>
+      <div class="counter-item"><div class="counter-number" data-target="4">0</div><p>Rooms Available</p></div>
+      <div class="counter-item"><div class="counter-number" data-target="24">0</div><p>24/7 Support</p></div>
+    </div>
+
+    <!-- Rooms & Pricing -->
+    <section id="rooms" class="section">
+      <div class="container">
+        <h2 class="section-title reveal">Rooms & Pricing <span style="color:#FF5A5F">(per head)</span></h2>
+        <div class="rooms-grid">
+          <div class="room-card reveal">
+            <div class="room-icon"><i class="fas fa-users"></i></div>
+            <h3>3‑Sharing Room</h3>
+            <p>Spacious rooms, separate cupboards, Book shelfs, fridge,fast WI-FI,shoe stand,  big size beds</p>
+            <span class="price">₹9,000 <small>/month</small></span>
+            <button class="btn-outline small enquire-btn" data-room="3-Sharing">Enquire on WhatsApp</button>
+          </div>
+          <div class="room-card reveal">
+            <div class="room-icon"><i class="fas fa-user-friends"></i></div>
+            <h3>2‑Sharing Room</h3>
+            <p>Premium space, extra storage, fast Wi-Fi,study table , Shoe stand , power backup</p>
+            <span class="price">₹12,000 <small>/month</small></span>
+            <button class="btn-outline small enquire-btn" data-room="2-Sharing">Enquire on WhatsApp</button>
+          </div>
+          <div class="room-card reveal">
+            <div class="room-icon"><i class="fas fa-user"></i></div>
+            <h3>Single Sharing</h3>
+            <p>Private room, attached fridge, study table, queen-size bed ,fast WI-FI, Shoe Rack</p>
+            <span class="price">₹23,000 <small>/month</small></span>
+            <button class="btn-outline small enquire-btn" data-room="Single">Enquire on WhatsApp</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Amenities (detailed) -->
+    <section id="amenities" class="section" style="background: var(--neutral-dark);">
+      <div class="container">
+        <h2 class="section-title reveal">Amenities that make us home</h2>
+        <div class="amenities-grid">
+          <div class="amenity"><i class="fas fa-wifi"></i><span>24/7 High-speed WiFi</span></div>
+          <div class="amenity"><i class="fas fa-bolt"></i><span>24/7 Power Backup</span></div>
+          <div class="amenity"><i class="fas fa-tshirt"></i><span>Laundry Service</span></div>
+          <div class="amenity"><i class="fas fa-car"></i><span>Spacious Parking</span></div>
+          <div class="amenity"><i class="fas fa-thermometer-half"></i><span>Fridge in every room</span></div>
+          <div class="amenity"><i class="fas fa-book"></i><span>Study Tables</span></div>
+          <div class="amenity"><i class="fas fa-archive"></i><span>Separate Cupboards</span></div>
+          <div class="amenity"><i class="fas fa-bed"></i><span>Big Size Beds</span></div>
+          <div class="amenity"><i class="fas fa-expand-arrows-alt"></i><span>Spacious Rooms</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact + Map -->
+    <section id="contact" class="section">
+      <div class="container">
+        <h2 class="section-title reveal">Get in touch</h2>
+        <div class="contact-grid">
+          <div>
+            <form id="leadForm">
+              <div class="form-group"><input type="text" placeholder="Full name" required></div>
+              <div class="form-group"><input type="email" placeholder="Email address" required></div>
+              <div class="form-group"><input type="tel" placeholder="Phone number" required></div>
+              <div class="form-group"><textarea rows="4" placeholder="Preferred room type (Single/2-sharing/3-sharing)"></textarea></div>
+              <button type="submit" class="btn-primary">Send inquiry <i class="fas fa-paper-plane"></i></button>
+              <p id="formFeedback" style="margin-top: 1rem;"></p>
+            </form>
+          </div>
+          <div class="contact-info">
+            <h3>📍 Visit our PG</h3>
+            <p><i class="fas fa-map-marker-alt"></i> Kundhanahalli Village, near ITPL, Bengaluru – 560066</p>
+            <p><i class="fas fa-phone-alt"></i> <a href="tel:6302687396">6302687396</a></p>
+            <p><i class="fas fa-envelope"></i> <a href="mailto:venkatavamsiv2003@gmail.com">venkatavamsiv2003@gmail.com</a></p>
+            <div class="map-container">
+              <iframe src="https://maps.google.com/maps?q=Kundhanahalli+Village+Bengaluru&t=&z=15&ie=UTF8&iwloc=&output=embed" width="100%" height="200" style="border:0; border-radius: 20px;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 WE STAY COLIV — Modern Coliving in Kundhanahalli, Bengaluru. <i class="fas fa-heart" style="color:#FF5A5F;"></i> Limited rooms – book now.</p>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    const closeMenuBtn = document.getElementById('closeMenu');
+
+    function toggleMenu() {
+      navLinks.classList.toggle('active');
+    }
+    if (menuBtn) menuBtn.addEventListener('click', toggleMenu);
+    if (closeMenuBtn) closeMenuBtn.addEventListener('click', toggleMenu);
+
+    // Close menu on link click
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', (e) => {
+        navLinks.classList.remove('active');
+        const targetId = link.getAttribute('href').substring(1);
+        if (targetId && targetId !== '') {
+          const targetEl = document.getElementById(targetId);
+          if (targetEl) {
+            e.preventDefault();
+            targetEl.scrollIntoView({ behavior: 'smooth' });
+          }
+        }
+      });
+    });
+
+    // Scroll reveal
+    const revealElements = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    revealElements.forEach(el => observer.observe(el));
+
+    // Animated counters
+    const counters = document.querySelectorAll('.counter-number');
+    function startCounter(counter) {
+      const target = parseInt(counter.getAttribute('data-target'));
+      let current = 0;
+      const increment = Math.ceil(target / 40);
+      const update = () => {
+        current += increment;
+        if (current >= target) {
+          counter.innerText = target;
+          return;
+        }
+        counter.innerText = current;
+        requestAnimationFrame(update);
+      };
+      update();
+    }
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          startCounter(entry.target);
+          counterObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+    counters.forEach(c => counterObserver.observe(c));
+
+    // Contact form submission
+    const form = document.getElementById('leadForm');
+    const feedback = document.getElementById('formFeedback');
+    if (form) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        feedback.innerHTML = '✅ Thank you! We’ll call you within 24 hours.';
+        feedback.style.color = '#00F0C0';
+        form.reset();
+        setTimeout(() => feedback.innerHTML = '', 4000);
+      });
+    }
+
+    // Enquire buttons (WhatsApp)
+    const enquireBtns = document.querySelectorAll('.enquire-btn');
+    enquireBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const room = btn.getAttribute('data-room');
+        const message = `Hi, I'm interested in the ${room} room at WE STAY COLIV. Please share details.`;
+        window.open(`https://wa.me/916302687396?text=${encodeURIComponent(message)}`, '_blank');
+      });
+    });
+
+    // Button scroll actions
+    document.getElementById('exploreBtn')?.addEventListener('click', () => {
+      document.getElementById('rooms')?.scrollIntoView({ behavior: 'smooth' });
+    });
+    document.getElementById('contactBtn')?.addEventListener('click', () => {
+      window.location.href = 'tel:6302687396';
+    });
+
+    // Active nav highlight on scroll
+    const sections = document.querySelectorAll('section');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(sec => {
+        const top = sec.offsetTop - 120;
+        if (pageYOffset >= top) current = sec.getAttribute('id');
+      });
+      document.querySelectorAll('.nav-links a').forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === `#${current}`) link.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
