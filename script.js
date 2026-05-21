@@ -63,16 +63,35 @@ const counterObserver = new IntersectionObserver((entries) => {
 }, { threshold: 0.5 });
 counters.forEach(c => counterObserver.observe(c));
 
+// Visitor tracking helpers
+async function trackVisitor(data) {
+  try {
+    await fetch(‘/api/track-visitor’, {
+      method: ‘POST’,
+      headers: { ‘Content-Type’: ‘application/json’ },
+      body: JSON.stringify({ pageUrl: window.location.href, ...data }),
+    });
+  } catch (_) {}
+}
+
+// Track page view on load
+trackVisitor({ source: ‘page_view’ });
+
 // Contact form submission
-const form = document.getElementById('leadForm');
-const feedback = document.getElementById('formFeedback');
+const form = document.getElementById(‘leadForm’);
+const feedback = document.getElementById(‘formFeedback’);
 if (form) {
-  form.addEventListener('submit', (e) => {
+  form.addEventListener(‘submit’, async (e) => {
     e.preventDefault();
-    feedback.innerHTML = '✅ Thank you! We’ll call you within 24 hours.';
-    feedback.style.color = '#00F0C0';
+    const name = form.querySelector(‘[name="name"]’)?.value || ‘’;
+    const email = form.querySelector(‘[name="email"]’)?.value || ‘’;
+    const phone = form.querySelector(‘[name="phone"]’)?.value || ‘’;
+    const message = form.querySelector(‘[name="message"]’)?.value || ‘’;
+    await trackVisitor({ source: ‘contact_form’, name, email, phone, message });
+    feedback.innerHTML = ‘✅ Thank you! We’ll call you within 24 hours.’;
+    feedback.style.color = ‘#00F0C0’;
     form.reset();
-    setTimeout(() => feedback.innerHTML = '', 4000);
+    setTimeout(() => feedback.innerHTML = ‘’, 4000);
   });
 }
 
